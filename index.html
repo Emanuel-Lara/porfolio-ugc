@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joskarlett Pachano | UGC Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="profile-container">
+            <div class="photo-wrapper">
+                <img src="Perfil.jpg" alt="Joskarlett Pachano" id="profile-img">
+            </div>
+            <div class="profile-info">
+                <h1 id="profile-name">Joskarlett Pachano</h1>
+                <p id="profile-title">UGC Creator | Beauty & Lifestyle</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="Portada.jpg" alt="Joskarlett">
+            </div>
+            <div class="about-text">
+                <h2>Acerca de mí</h2>
+                <p class="description">
+                    Hola, soy Joskarlett, <strong>Creadora de Contenido UGC</strong> apasionada por la belleza y la estética. Mi enfoque es ayudar a las marcas a conectar de forma genuina con su audiencia.
+                </p>
+                <p class="mission">
+                    "Contenido que no parece publicidad, sino una recomendación entre amigos."
+                </p>
+                <div class="tags">
+                    <span>Creatividad</span>
+                    <span>Estrategia</span>
+                    <span>Aperlado Style</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+    <div class="stat-card">
+        <h3>+50k</h3>
+        <p>Alcance</p>
+    </div>
+    <div class="stat-card">
+        <h3>15%</h3>
+        <p>Engage</p>
+    </div>
+    <div class="stat-card">
+        <h3>10+</h3>
+        <p>Marcas</p>
+    </div>
+</section>
+
+    <main class="portfolio-container">
+        <h2 class="section-title">Portafolio Destacado</h2>
+        <div class="portfolio-grid">
+            <div class="work-item">
+                <video class="portfolio-video" loop muted playsinline>
+                    <source src="Proyecto1.mp4" type="video/mp4">
+                </video>
+                <div class="overlay"><span>Skin Care</span></div>
+            </div>
+            <div class="work-item">
+                <video class="portfolio-video" loop muted playsinline>
+                    <source src="Proyecto2.mp4" type="video/mp4">
+                </video>
+                <div class="overlay"><span>Unboxing</span></div>
+            </div>
+            <div class="work-item">
+                <video class="portfolio-video" loop muted playsinline>
+                    <source src="Proyecto3.mp4" type="video/mp4">
+                </video>
+                <div class="overlay"><span>Lifestyle</span></div>
+            </div>
+        </div>
+    </main>
+
+    <section class="contact-section">
+    <h2 class="section-title">¡Hablemos de tu proyecto!</h2>
+    <p style="color: var(--blanco-perla); opacity: 0.8;">Conecta conmigo en mis redes sociales.</p>
+    
+    <div class="contact-logos-container">
+        <a href="https://www.tiktok.com/@joskaar/" target="_blank" class="contact-icon tiktok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.instagram.com/joskaaar/" target="_blank" class="contact-icon instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/584146294166" target="_blank" class="contact-icon whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="mailto:joskamariaugc@gmail.com" class="contact-icon email">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</section>
+
+<div id="videoModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <video id="modalVideo" controls></video>
+        </div>
+    </div>
+
+    <script>
+        // Efecto Shrink Header
+        window.onscroll = function() {
+            const header = document.getElementById("main-header");
+            if (document.documentElement.scrollTop > 50) {
+                header.classList.add("shrink");
+            } else {
+                header.classList.remove("shrink");
+            }
+        };
+
+        // Lógica Modal
+        const modal = document.getElementById("videoModal");
+        const modalVideo = document.getElementById("modalVideo");
+        const closeBtn = document.querySelector(".close-modal");
+
+        document.querySelectorAll('.work-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const videoSrc = item.querySelector('video source').src;
+                modalVideo.src = videoSrc;
+                modal.style.display = "flex";
+                modalVideo.play();
+            });
+        });
+
+        closeBtn.onclick = () => { modal.style.display = "none"; modalVideo.pause(); }
+        window.onclick = (e) => { if (e.target == modal) { modal.style.display = "none"; modalVideo.pause(); } }
+    </script>
+</body>
+</html>
